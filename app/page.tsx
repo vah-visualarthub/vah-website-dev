@@ -200,7 +200,7 @@ export default function Home() {
           href="https://wa.me/919398287399?text=Hi%20VAH%21%20I%27d%20like%20to%20know%20more%20about%20your%20products%20and%20services.%20Please%20help%20me%20with%20the%20details."
           className="button-primary"
         >
-          Email VAH <span>↗</span>
+          WhatsApp VAH <span>↗</span>
         </a>
       </section>
 
