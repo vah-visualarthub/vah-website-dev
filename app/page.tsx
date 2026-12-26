@@ -35,41 +35,49 @@ const products = [
     name: "Personalized Mugs",
     category: "Gifting",
     folder: "personalized-mugs",
+    startingPrice: 249,
   },
   {
     name: "Acrylic Magnetic Photo Frame",
     category: "Gifting",
     folder: "acrylic-magnetic-photo-frames",
+    startingPrice: 99,
   },
   {
     name: "MDF Photo Keychains",
     category: "Gifting",
     folder: "mdf-photo-keychains",
+    startingPrice: 99,
   },
   {
     name: "Red Fur Photo Cushion",
     category: "Gifting",
     folder: "red-fur-photo-cushions",
+    startingPrice: 299,
   },
   {
     name: "Student Caricature Standees",
     category: "Academics",
     folder: "student-caricature-standees",
+    startingPrice: 149,
   },
   {
     name: "Personalized Mementos",
     category: "Academics",
     folder: "personalized-mementos",
+    startingPrice: 119,
   },
   {
     name: "Temperature Water Bottle",
     category: "Business",
     folder: "temperature-water-bottles",
+    startingPrice: 199,
   },
   {
     name: "3-in-1 Corporate Gift Set",
     category: "Business",
     folder: "corporate-gift-sets",
+    startingPrice: 119,
   },
 ];
 
@@ -221,7 +229,9 @@ export default function Home() {
                 </span>
                 <h3>{product.name}</h3>
                 <p>
-                  <strong>Enquire for price</strong>
+                  <strong>
+                    Starting at ₹{product.startingPrice}
+                  </strong>
                 </p>
               </div>
             </article>
