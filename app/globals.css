@@ -155,11 +155,11 @@ img {
 
 .hero {
   min-height: 580px;
-  padding: 75px 10%;
+  padding: 75px 8%;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 65px;
+  gap: 45px;
 }
 
 .hero-content {
@@ -212,75 +212,17 @@ img {
   font-size: 15px;
 }
 
-/* ---------- HERO ARTWORK PLACEHOLDER ---------- */
-
-.hero-art {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 390px;
-  background: #ebf0e4;
+.hero-image {
+  width: 100%;
   overflow: hidden;
+  background: #f0eee6;
 }
 
-.hero-art-inner {
-  width: 72%;
-  height: 290px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #faf6ed;
-  border: 1px solid #d8dfd0;
-  outline: 1px solid #d8dfd0;
-  outline-offset: 9px;
-  text-align: center;
-}
-
-.art-small {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: var(--primary);
-}
-
-.art-large {
-  margin: 12px 0;
-  font-family: Georgia, serif;
-  font-size: 90px;
-  line-height: 1;
-  color: var(--gold);
-}
-
-.art-title {
-  font-family: Georgia, serif;
-  font-size: 18px;
-  letter-spacing: 3px;
-  color: var(--primary);
-}
-
-.art-bottom {
-  margin-top: 25px;
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: #8c9184;
-}
-
-.art-decoration {
-  position: absolute;
-  color: var(--gold);
-}
-
-.decoration-one {
-  top: 35px;
-  left: 35px;
-  font-size: 38px;
-}
-
-.decoration-two {
-  bottom: 35px;
-  right: 35px;
-  font-size: 30px;
+.hero-image img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* ---------- INTRO STRIP ---------- */
@@ -339,11 +281,11 @@ img {
 }
 
 .category-card {
-  min-height: 245px;
-  padding: 27px;
+  position: relative;
+  min-width: 0;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   background: #f0f1e9;
   border: 1px solid #e2e5da;
   transition: all 0.25s ease;
@@ -369,14 +311,35 @@ img {
   font-size: 25px;
 }
 
-.category-card h3 {
+.category-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 10px auto 15px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.category-card:hover .category-image img {
+  transform: scale(1.04);
+}
+
+.category-info h3 {
   margin-bottom: 12px;
   font-family: Georgia, serif;
   font-size: 23px;
   font-weight: 400;
 }
 
-.category-card p {
+.category-info p {
   max-width: 290px;
   color: #727a73;
   font-size: 12px;
@@ -385,6 +348,7 @@ img {
 
 .category-arrow {
   align-self: flex-end;
+  margin-top: 12px;
   color: var(--primary);
   font-size: 22px;
 }
@@ -402,60 +366,46 @@ img {
 }
 
 .product-card {
+  min-width: 0;
   background: var(--background);
   border: 1px solid var(--border);
   overflow: hidden;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .product-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(59, 73, 83, 0.08);
 }
 
 .product-visual {
   position: relative;
-  height: 225px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  background: #f0eee7;
 }
 
-.visual-1,
-.visual-5 {
-  background: #e8ede3;
+.product-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
 }
 
-.visual-2,
-.visual-6 {
-  background: #eee7dd;
+.product-card:hover .product-visual img {
+  transform: scale(1.04);
 }
 
-.visual-3,
-.visual-7 {
-  background: #e8e9e3;
-}
-
-.visual-4,
-.visual-8 {
-  background: #efe9e7;
-}
-
-.visual-label {
-  font-family: Georgia, serif;
-  font-size: 45px;
-  font-weight: bold;
-  letter-spacing: 5px;
-  color: rgba(90, 120, 99, 0.55);
-}
-
-.visual-number {
+.product-number {
   position: absolute;
-  bottom: 15px;
-  right: 17px;
+  bottom: 12px;
+  right: 13px;
+  padding: 5px 8px;
+  background: rgba(250, 246, 237, 0.85);
+  color: var(--foreground);
   font-size: 10px;
-  letter-spacing: 2px;
-  color: #899286;
+  letter-spacing: 1px;
 }
 
 .product-info {
@@ -475,6 +425,7 @@ img {
   font-family: Georgia, serif;
   font-size: 17px;
   font-weight: 400;
+  line-height: 1.4;
 }
 
 .product-info p {
@@ -485,7 +436,7 @@ img {
 
 .product-info strong {
   color: var(--foreground);
-  font-size: 15px;
+  font-size: 13px;
 }
 
 /* ---------- IDEA SECTION ---------- */
@@ -609,7 +560,11 @@ img {
 
   .hero {
     padding: 65px 6%;
-    gap: 35px;
+    gap: 30px;
+  }
+
+  .hero-image img {
+    height: 350px;
   }
 
   .section {
@@ -659,7 +614,7 @@ img {
   .hero {
     padding: 55px 7% 45px;
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 35px;
   }
 
   .hero h1 {
@@ -679,16 +634,10 @@ img {
     justify-content: space-between;
   }
 
-  .hero-art {
-    min-height: 310px;
-  }
-
-  .hero-art-inner {
-    height: 235px;
-  }
-
-  .art-large {
-    font-size: 70px;
+  .hero-image img {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
   }
 
   .intro-strip {
@@ -714,15 +663,18 @@ img {
 
   .category-grid {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 16px;
   }
 
   .category-card {
-    min-height: 205px;
-    padding: 23px;
+    padding: 20px;
   }
 
-  .category-card h3 {
+  .category-image {
+    max-width: 310px;
+  }
+
+  .category-info h3 {
     font-size: 22px;
   }
 
@@ -731,25 +683,21 @@ img {
     gap: 14px 11px;
   }
 
-  .product-visual {
-    height: 155px;
-  }
-
-  .visual-label {
-    font-size: 34px;
-  }
-
   .product-info {
     padding: 14px 11px 17px;
   }
 
   .product-info h3 {
     font-size: 15px;
-    min-height: 38px;
+    min-height: 58px;
   }
 
   .product-info p {
     font-size: 11px;
+  }
+
+  .product-info strong {
+    font-size: 12px;
   }
 
   .idea-section {
@@ -782,10 +730,6 @@ img {
 @media (max-width: 360px) {
   .product-grid {
     grid-template-columns: 1fr;
-  }
-
-  .product-visual {
-    height: 210px;
   }
 
   .header-cta {
