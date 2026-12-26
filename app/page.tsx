@@ -1,10 +1,15 @@
 
+const BASE_PATH = "/vah-website-dev";
+
+const imagePath = (path: string) => `${BASE_PATH}/images/${path}`;
+
 const categories = [
   {
     number: "01",
     title: "Gifting & Personalization",
     description:
       "Thoughtful personalized gifts for celebrations, special people and everyday moments.",
+    image: "02-categories/personalized-gifting/category-image.png",
     link: "#products",
   },
   {
@@ -12,6 +17,7 @@ const categories = [
     title: "Academics & Institutions",
     description:
       "Meaningful student gifts, school essentials, trophies and institutional requirements.",
+    image: "02-categories/academics-institutions/category-image.png",
     link: "#products",
   },
   {
@@ -19,24 +25,58 @@ const categories = [
     title: "Business & Branding",
     description:
       "Personalized branding products and creative solutions for businesses and teams.",
+    image: "02-categories/business-branding/category-image.png",
     link: "#products",
   },
 ];
 
 const products = [
-  { name: "Personalized Mugs", price: "₹249", category: "Gifting" },
-  { name: "Acrylic Fridge Magnets", price: "₹99", category: "Gifting" },
-  { name: "MDF Keychains", price: "₹99", category: "Gifting" },
-  { name: "Photo Cushions", price: "₹299", category: "Gifting" },
-  { name: "Student Caricature Standees", price: "₹149", category: "Academics" },
-  { name: "School Trophies", price: "₹119", category: "Academics" },
-  { name: "Branded Mugs", price: "₹149", category: "Business" },
-  { name: "Corporate Mementos", price: "₹119", category: "Business" },
+  {
+    name: "Personalized Mugs",
+    category: "Gifting",
+    folder: "personalized-mugs",
+  },
+  {
+    name: "Acrylic Magnetic Photo Frame",
+    category: "Gifting",
+    folder: "acrylic-magnetic-photo-frames",
+  },
+  {
+    name: "MDF Photo Keychains",
+    category: "Gifting",
+    folder: "mdf-photo-keychains",
+  },
+  {
+    name: "Red Fur Photo Cushion",
+    category: "Gifting",
+    folder: "red-fur-photo-cushions",
+  },
+  {
+    name: "Student Caricature Standees",
+    category: "Academics",
+    folder: "student-caricature-standees",
+  },
+  {
+    name: "Personalized Mementos",
+    category: "Academics",
+    folder: "personalized-mementos",
+  },
+  {
+    name: "Temperature Water Bottle",
+    category: "Business",
+    folder: "temperature-water-bottles",
+  },
+  {
+    name: "3-in-1 Corporate Gift Set",
+    category: "Business",
+    folder: "corporate-gift-sets",
+  },
 ];
 
 export default function Home() {
   return (
     <main>
+      {/* HEADER */}
       <header className="site-header">
         <a href="#" className="brand">
           <span className="brand-name">VAH</span>
@@ -55,6 +95,7 @@ export default function Home() {
         </a>
       </header>
 
+      {/* HERO */}
       <section className="hero" id="home">
         <div className="hero-content">
           <span className="eyebrow">
@@ -87,20 +128,15 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="hero-art">
-          <div className="hero-art-inner">
-            <span className="art-small">MADE WITH</span>
-            <span className="art-large">♡</span>
-            <span className="art-title">A PERSONAL TOUCH</span>
-            <span className="art-bottom">
-              YOUR THOUGHTS. OUR CREATIVITY.
-            </span>
-          </div>
-          <span className="art-decoration decoration-one">✳</span>
-          <span className="art-decoration decoration-two">✦</span>
+        <div className="hero-image">
+          <img
+            src={imagePath("01-hero/homepage-hero.png")}
+            alt="VAH personalized gifts and creative products"
+          />
         </div>
       </section>
 
+      {/* INTRO */}
       <section className="intro-strip">
         <p>
           A little thought can make a moment unforgettable.
@@ -108,6 +144,7 @@ export default function Home() {
         </p>
       </section>
 
+      {/* CATEGORIES */}
       <section className="section categories-section" id="categories">
         <div className="section-heading">
           <div>
@@ -127,17 +164,29 @@ export default function Home() {
               className="category-card"
               key={category.number}
             >
-              <span className="category-number">{category.number}</span>
-              <div>
+              <span className="category-number">
+                {category.number}
+              </span>
+
+              <div className="category-image">
+                <img
+                  src={imagePath(category.image)}
+                  alt={category.title}
+                />
+              </div>
+
+              <div className="category-info">
                 <h3>{category.title}</h3>
                 <p>{category.description}</p>
               </div>
+
               <span className="category-arrow">↗</span>
             </a>
           ))}
         </div>
       </section>
 
+      {/* PRODUCTS */}
       <section className="section products-section" id="products">
         <div className="section-heading">
           <div>
@@ -152,20 +201,27 @@ export default function Home() {
 
         <div className="product-grid">
           {products.map((product, index) => (
-            <article className="product-card" key={product.name}>
-              <div className={`product-visual visual-${index + 1}`}>
-                <span className="visual-label">VAH</span>
-                <span className="visual-number">
+            <article className="product-card" key={product.folder}>
+              <div className="product-visual">
+                <img
+                  src={imagePath(
+                    `03-products/${product.folder}/01-main.png`
+                  )}
+                  alt={product.name}
+                  loading="lazy"
+                />
+                <span className="product-number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
+
               <div className="product-info">
                 <span className="product-category">
                   {product.category}
                 </span>
                 <h3>{product.name}</h3>
                 <p>
-                  Starting at <strong>{product.price}</strong>
+                  <strong>Enquire for price</strong>
                 </p>
               </div>
             </article>
@@ -173,6 +229,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SHARE YOUR IDEA */}
       <section className="idea-section" id="about">
         <div>
           <span className="eyebrow">MORE THAN JUST PRODUCTS</span>
@@ -189,6 +246,7 @@ export default function Home() {
         <div className="idea-mark">VAH</div>
       </section>
 
+      {/* CONTACT */}
       <section className="contact-section" id="contact">
         <span className="eyebrow">LET'S CONNECT</span>
         <h2>Every great idea starts with a conversation.</h2>
@@ -199,11 +257,14 @@ export default function Home() {
         <a
           href="https://wa.me/919398287399?text=Hi%20VAH%21%20I%27d%20like%20to%20know%20more%20about%20your%20products%20and%20services.%20Please%20help%20me%20with%20the%20details."
           className="button-primary"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           WhatsApp VAH <span>↗</span>
         </a>
       </section>
 
+      {/* FOOTER */}
       <footer className="site-footer">
         <a href="#" className="footer-brand">VAH</a>
         <p>Visual Art Hub · Sadasivpet, Telangana</p>
